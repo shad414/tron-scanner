@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#070b10">
     <meta name="color-scheme" content="dark">
+    {{-- every address link runs a real scan; crawlers following them filled the database --}}
+    <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'پشکنەری ئادرەسی TRON')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

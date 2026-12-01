@@ -98,6 +98,18 @@ class ScannerTest extends TestCase
         $this->assertFalse(cache()->has('tron-scan:'.self::SELF));
     }
 
+    public function test_crawlers_cannot_trigger_scans(): void
+    {
+        Http::fake();
+
+        $this->withHeader('User-Agent', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)')
+            ->get('/?address='.self::SELF)->assertForbidden();
+        Http::assertNothingSent();
+        $this->assertSame(0, Scan::count());
+        $this->withHeader('User-Agent', 'GPTBot/1.4')->get('/history')->assertForbidden();
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1')->get('/')->assertOk();
+    }
+
     public function test_scans_are_rate_limited_per_visitor(): void
     {
         for ($i = 0; $i < 10; $i++) {

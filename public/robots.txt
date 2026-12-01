@@ -1,2 +1,3 @@
+# Private tool: every page runs a live blockchain scan, so crawlers must stay out
 User-agent: *
-Disallow:
+Disallow: /

@@ -264,14 +264,19 @@
                             <span class="faint">نەزانراو — TRONSCAN_API_KEY دابنێ</span>
                         @endif
                     </span></div>
-                <div class="row"><span class="muted">بلاک‌لیستی USDT (Tether)</span>
+                {{-- a single list saying "no" is no all-clear when the verdict is risky: no green tick then --}}
+                @php $noPill = $risk['level'] > 0 ? 'pill-mute' : 'pill-ok'; $noText = $risk['level'] > 0 ? 'نەخێر' : 'نەخێر ✓'; @endphp
+                <div class="row"><span class="muted">بلاک‌لیستی USDT (Tether)<span class="block text-[11px] faint">فریزکردنی پارە لەلایەن Tether</span></span>
                     @if ($r['usdt_blacklisted'] === null) <span class="pill pill-mute">نەپشکنرا</span>
                     @elseif ($r['usdt_blacklisted']) <span class="pill pill-bad">بەڵێ ⛔</span>
-                    @else <span class="pill pill-ok">نەخێر ✓</span> @endif
+                    @else <span class="pill {{ $noPill }}">{{ $noText }}</span> @endif
                 </div>
                 @if ($r['security'])
                     <div class="row"><span class="muted">لیستی ڕەشی Tronscan</span>
-                        <span class="pill {{ $r['security']['blacklist'] ? 'pill-bad' : 'pill-ok' }}">{{ $r['security']['blacklist'] ? 'بەڵێ ⛔' : 'نەخێر ✓' }}</span></div>
+                        <span class="pill {{ $r['security']['blacklist'] ? 'pill-bad' : $noPill }}">{{ $r['security']['blacklist'] ? 'بەڵێ ⛔' : $noText }}</span></div>
+                @endif
+                @if ($risk['level'] > 0 && $r['usdt_blacklisted'] === false)
+                    <p class="text-[12px] c-warn mt-2 leading-6">⚠️ ئەم ئادرەسە لەلایەن Tether فریز نەکراوە، بەڵام ئەمە بەو مانایە نییە کە پاکە — هۆکارەکانی سەرەوە ببینە.</p>
                 @endif
                 <div class="row"><span class="muted">دروستکراوە لە</span><span class="mono text-[13px]">{{ $r['created_at'] ?? '—' }}</span></div>
                 <div class="row"><span class="muted">دوایین چالاکی</span><span class="mono text-[13px]">{{ $r['last_activity'] ?? '—' }}</span></div>

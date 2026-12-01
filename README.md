@@ -22,6 +22,8 @@ php artisan serve
 | `TRONSCAN_API_KEY` | exchange / wallet names, Tronscan risk flags (tronscan.org, free) |
 | `TELEGRAM_BOT_TOKEN` | watch alerts (@BotFather) |
 | `SCANNER_PASSWORD` | when set, the whole site asks for this password |
+| `ADMIN_PASSWORD` | history and Telegram watches ask for this password |
+| `ADMIN_IPS` | comma-separated IPs (e.g. the office) that see history and watches without a password |
 | `SCANS_PER_MINUTE` | scans per visitor per minute (default 10) |
 
 ## Background jobs

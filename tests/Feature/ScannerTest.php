@@ -129,6 +129,22 @@ class ScannerTest extends TestCase
         $this->get('/history')->assertOk();
     }
 
+    public function test_admin_pages_open_only_from_office_ip(): void
+    {
+        config(['services.tron.admin_ips' => ['62.201.252.2']]);
+        Http::fake(['*' => Http::response(['data' => []])]);
+
+        $office = ['REMOTE_ADDR' => '62.201.252.2'];
+        $outside = ['REMOTE_ADDR' => '95.159.1.1'];
+        $this->withServerVariables($office)->get('/history')->assertOk();
+        $this->withServerVariables($office)->get('/watches')->assertOk();
+        $this->withServerVariables($outside)->get('/history')->assertForbidden();
+        $this->withServerVariables($outside)->get('/watches')->assertForbidden();
+        $this->withServerVariables($outside)->post('/watches', ['address' => self::SELF, 'chat_id' => '123456'])->assertForbidden();
+        // scanning stays public, and the page hides the admin tabs from outside
+        $this->withServerVariables($outside)->get('/')->assertOk()->assertDontSee('/history"', false);
+    }
+
     public function test_admin_pages_need_admin_password_but_scanning_is_public(): void
     {
         config(['services.tron.admin_password' => 'boss']);

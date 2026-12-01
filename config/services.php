@@ -33,6 +33,8 @@ return [
         'password' => env('SCANNER_PASSWORD'),
         // When set, history and Telegram watches need this password (set it on a public site)
         'admin_password' => env('ADMIN_PASSWORD'),
+        // Comma-separated IPs (e.g. the office) that get history and watches without a password
+        'admin_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('ADMIN_IPS', ''))))),
     ],
 
     'telegram' => [
